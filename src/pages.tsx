@@ -96,6 +96,7 @@ function Home({ d }: { d: Data }) {
   return (
     <>
       <section className="hero">
+        <div className="sky"><canvas aria-hidden="true" /><button type="button" hidden>Oprește mișcarea</button></div>
         <div>
           <h1>Caricaturi live la evenimente și la comandă, după fotografie<Scribble /></h1>
           <p>Mărturii originale la nunți și botezuri, zâmbete la evenimente corporate și petreceri de copii, cadouri desenate de mână de Adrian Bighei.</p>

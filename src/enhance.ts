@@ -1,8 +1,10 @@
 // Comportamente mici, fără React: meniu, galerie mărită, video la cerere, animația de început.
+import { sky } from './sky'
 import { gallery } from './zoom'
 export function enhance(root: ParentNode) {
   root.querySelector('[data-cookie-settings]')?.addEventListener('click', () => window.dispatchEvent(new Event('cookie-settings')))
   if (matchMedia('(prefers-reduced-motion: no-preference)').matches) void import('./motion').then(m => m.animate(root))
+  sky(root)
   document.querySelectorAll('dialog.zoom').forEach(d => d.remove())
   gallery([...root.querySelectorAll<HTMLElement>('[data-zoom], .props img, .specs > img, .duo img')])
 }

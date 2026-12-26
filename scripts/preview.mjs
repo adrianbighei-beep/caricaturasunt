@@ -13,6 +13,7 @@ await writeFile('preview/index.html', `<!doctype html>
 <body><div id="root"><p style="padding:40px">Se încarcă portofoliul…</p></div><script type="module" src="site.js"></script></body></html>`)
 await writeFile('preview/site.css', css); await writeFile('preview/site.js', js)
 for (const f of ['logo.webp', 'logo-mare.webp', 'adrian-autoportret.webp', 'adrian-bighei.webp', 'cabina-foto.webp']) await cp(`public/${f}`, `preview/${f}`)
+await cp('public/stele', 'preview/stele', { recursive: true })
 await cp('public/oferte', 'preview/oferte', { recursive: true })
 for (const f of ['works', 'cats', 'reviews', 'quotes']) await cp(`content/${f}.json`, `preview/data/${f}.json`)
 if (quick) process.exit(0)

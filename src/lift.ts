@@ -1,7 +1,6 @@
 // Poza apăsată zboară în centru, devine schiță, se întinde ca o caricatură și primește ramă desenată. Pagina se deschide la final.
 import { gsap } from 'gsap'
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
-import { face } from './faces'
 gsap.registerPlugin(DrawSVGPlugin)
 const SKETCH = 'grayscale(1) contrast(1.35) brightness(1.5)', COLOR = 'grayscale(0) contrast(1) brightness(1)'
 const RAMA = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M-3 1Q40 -4 103 -1Q100 50 102 102Q50 99 -2 103Q0 50 -3 1"/><path d="M-1 -4Q3 60 -4 101Q60 105 104 100Q105 40 100 -4Q50 1 -5 -2"/></svg>'
@@ -40,27 +39,32 @@ function photo(a: HTMLAnchorElement, img: HTMLImageElement, title: string) {
     .to(pic, { scaleX: 1, scaleY: 1, duration: .5, ease: 'elastic.out(1.1, .4)' }, .91)
     .from('.lift p', { y: 40, scale: .6, opacity: 0, duration: .4, ease: 'back.out(2)' }, .7)
 }
+// La alegerea din meniu apare autoportretul lui Adrian: o dată color, o dată în tuș.
+const SELF = ['adrian-color', 'adrian-tus'].map(f => `/stele/${f}.webp`)
 function person(a: HTMLAnchorElement, title: string) {
-  const r = a.getBoundingClientRect(), s = Math.min(280, innerWidth * .6), { tl, fig } = stage(a, title, face(n++))
+  const r = a.getBoundingClientRect(), k = n++ % 2, s = Math.min(k ? 270 : 330, innerWidth * .7, innerHeight * .5)
+  const { tl, fig } = stage(a, title, `<img class="self${k ? ' ink' : ''}" src="${SELF[k]}" alt="">`), pic = fig.querySelector('img')!
   gsap.set(fig, { width: s, height: s, left: (innerWidth - s) / 2, top: innerHeight * .43 - s / 2 })
   tl.from(fig, { x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight * .43, scale: .1, rotation: -200, duration: .5, ease: 'back.out(1.6)' }, 0)
-    .to(fig, { scaleY: .8, scaleX: 1.16, transformOrigin: '50% 100%', duration: .12 }, .5)
-    .to(fig, { scaleY: 1, scaleX: 1, duration: .45, ease: 'elastic.out(1.2, .4)' }, .62)
-    .to('.lift .eyes', { scaleY: .1, transformOrigin: '50% 50%', duration: .07, yoyo: true, repeat: 3 }, .65)
-    .to('.lift .mouth', { scale: 1.35, transformOrigin: '50% 0%', duration: .2, yoyo: true, repeat: 1 }, .65)
+    .to(pic, { scaleY: .78, scaleX: 1.18, transformOrigin: '50% 100%', duration: .12 }, .5)
+    .to(pic, { scaleY: 1.12, scaleX: .92, duration: .14 }, .62)
+    .to(pic, { scaleY: 1, scaleX: 1, duration: .45, ease: 'elastic.out(1.2, .4)' }, .76)
+    .to(pic, { rotation: 7, duration: .11, yoyo: true, repeat: 3, ease: 'sine.inOut' }, .8)
     .from('.lift p', { y: 40, scale: .6, opacity: 0, duration: .35, ease: 'back.out(2)' }, .4)
 }
 addEventListener('click', e => {
   const t = e.target as Element, a = t.closest<HTMLAnchorElement>('a[href]')
   if (!a || !e.isTrusted || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.matches('[data-zoom], [data-stars], [data-send], [download], .cta') || !/^[/#]/.test(a.getAttribute('href')!)) return
-  const img = t.closest('img') ?? (a.closest('.boo') ? a.querySelectorAll('img')[1] : a.querySelector('img')), chip = a.closest('.chips, header li')
+  const img = t.closest('img') ?? (a.closest('.boo') ? a.querySelectorAll('img')[1] : a.querySelector('img')), chip = a.closest('.chips, header nav')
   if (a.matches('.brand') || !(img || chip)) return
   e.preventDefault(); e.stopPropagation()
   if (busy) return
   busy = true
   const title = (a.querySelector('h2, h3, span')?.textContent || img?.alt || a.textContent || '').trim()
-  if (img) photo(a, img as HTMLImageElement, title); else person(a, title)
+  if (img && !chip) photo(a, img as HTMLImageElement, title); else person(a, title)
 }, true)
+// Autoportretele se încarcă din timp, când mouse-ul sau degetul ajunge la meniu.
+addEventListener('pointerover', function early(e) { if (!(e.target as Element).closest?.('header, .chips')) return; removeEventListener('pointerover', early); SELF.forEach(u => { new Image().src = 'spa' in document.documentElement.dataset ? '.' + u : u }) })
 /** Galeria mărită: poza iese din locul ei; la „Înainte” și „Înapoi” se schimbă ca o filă de bloc de desen. */
 export function open(img: HTMLElement, from: Element) {
   const r = from.getBoundingClientRect(), q = img.getBoundingClientRect()
