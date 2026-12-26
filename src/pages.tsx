@@ -5,7 +5,7 @@ import ContactForm from './islands/ContactForm'
 import { Dock, Social } from './social'
 import CookieBanner from './islands/CookieBanner'
 import Strip from './islands/Strip'
-import { BoothPage, CustomTop, Packs, Scribble, Showcase, WeddingTop } from './offer-parts'
+import { BoothPage, CustomTop, Packs, Showcase, WeddingTop } from './offer-parts'
 import { BOOTH, CUSTOM, WEDDING } from './offers'
 import { Privacy, Terms } from './legal'
 
@@ -83,7 +83,9 @@ const Ask = ({ title = 'Cere o ofertă' }: { title?: string }) => (
 )
 const Head = ({ title, children }: { title: string; children?: ReactNode }) => <section className="head"><h1>{title}</h1>{children}</section>
 
-const HERO = ['caricatura-personalizata-masina-18-gri', 'Caricatura-tematica', 'portret-caricatura-cadou-craciun-ea']
+// Prima pagină arată caricaturi din rubrica „Vedete”.
+const HERO = ['2025/11/Bosquito', '2019/02/contras-ionutsite', '2020/11/dragos-patraru']
+const STARS = ['2025/11/Bosquito', '2020/11/dragos-patraru', '2019/02/contras-ionutsite', '2019/02/fuego-si-hrusca', '2025/06/mircea-solcan', '2019/02/tandarica', '2026/03/ctp-popescu', '2025/11/Ada-Milea', '2021/01/busu-copy', '2025/01/valeriu-nicolae', '2019/02/pilot-100', '2020/11/alex-dima', '2014/12/4-', '2025/11/costel', '2018/12/dinica', '2021/03/Caricatura-Mistretul-Cronica-Carcotasilor', '2014/11/caricaturi_Daniel_Buzdugan_Mihai_Morar-1', '2024/03/vasilescu']
 function Home({ d }: { d: Data }) {
   const find = (part: string) => { for (const w of d.works) for (const i of w.images) if (i.p.endsWith(part)) return { w, i }; return null }
   const hero = HERO.map(find).filter(x => !!x)
@@ -92,13 +94,13 @@ function Home({ d }: { d: Data }) {
   const first = (c: Cat) => {
     for (const s of c.works) { const i = d.works.find(w => w.slug === s)?.images[0]; if (i && !used.has(i.p)) { used.add(i.p); return i } }
   }
-  const strip = cat('caricaturi-vedete').works.slice(0, 14).map(s => d.works.find(w => w.slug === s)).filter(w => !!w && !!w.images[0]) as Work[]
+  const strip = STARS.map(p => d.works.find(w => w.images[0]?.p === p)).filter(w => !!w) as Work[]
   return (
     <>
       <section className="hero">
         <div className="sky"><canvas aria-hidden="true" /><button type="button" hidden>Oprește mișcarea</button></div>
         <div>
-          <h1>Caricaturi live la evenimente și la comandă, după fotografie<Scribble /></h1>
+          <h1>Caricaturi live la evenimente și la comandă, după fotografie</h1>
           <p>Mărturii originale la nunți și botezuri, zâmbete la evenimente corporate și petreceri de copii, cadouri desenate de mână de Adrian Bighei.</p>
           <a className="cta" href="#contact">Cere o ofertă</a>
           <Rating />
@@ -106,6 +108,7 @@ function Home({ d }: { d: Data }) {
         <div className="papers" data-hero>{hero.map(({ w, i }) => <a key={i.p} href={workUrl(w)}><img src={large(i)} alt={i.alt} width={i.w} height={i.h} fetchPriority="high" /></a>)}</div>
       </section>
       <Showcase />
+      <section className="strip"><div className="row"><h2>Vedete desenate</h2><a href={catUrl('caricaturi-vedete')}>Toate vedetele</a></div><Island name="strip" props={{ items: strip.map(w => ({ src: small(w.images[0]), alt: w.title, href: workUrl(w) })) }}><Strip items={strip.map(w => ({ src: small(w.images[0]), alt: w.title, href: workUrl(w) }))} /></Island></section>
       <section className="offers"><h2>Ce pot desena pentru tine</h2>
         <ul data-rise>{OFFERS.map(cat).map(c => { const i = first(c); return (
           <li key={c.slug}><a href={catUrl(c.slug)}>{i && <img src={small(i)} alt="" width={i.w} height={i.h} loading="lazy" />}<div><h3>{c.name}</h3><p>{c.lead}</p><b className="see">Vezi detalii</b></div></a></li>) })}</ul>
@@ -121,7 +124,6 @@ function Home({ d }: { d: Data }) {
       <section className="reviews"><div className="row"><h2>Recenzii de la clienți</h2><Rating /></div>
         <ul className="slider" tabIndex={0} aria-label="Recenzii, derulează lateral">{d.reviews.filter(r => r.text.length > 60).slice(0, 14).map((r, i) => <ReviewCard key={i} r={r} />)}</ul>
         <p><a href="/recenzii/">Citește toate recenziile</a></p></section>
-      <section className="strip"><h2>Vedete desenate</h2><Island name="strip" props={{ items: strip.map(w => ({ src: small(w.images[0]), alt: w.title, href: workUrl(w) })) }}><Strip items={strip.map(w => ({ src: small(w.images[0]), alt: w.title, href: workUrl(w) }))} /></Island></section>
       <Ask />
     </>
   )

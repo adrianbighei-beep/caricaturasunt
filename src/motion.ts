@@ -45,7 +45,6 @@ export function animate(root: ParentNode) {
   ScrollTrigger.getAll().forEach(t => t.kill())
   const all = (s: string) => [...root.querySelectorAll<HTMLElement>(s)]
   all('[data-hero]').forEach(h => gsap.from(h.children, { x: 90, y: 40, rotation: 14, duration: 1, stagger: .12, ease: 'back.out(1.5)' }))
-  all('.scribble [data-draw]').forEach(p => gsap.from(p, { drawSVG: 0, duration: .9, delay: .35, ease: 'power2.inOut' }))
   all('.tally').forEach(t => gsap.from(t.querySelectorAll('[data-draw]'), { drawSVG: 0, duration: .22, stagger: .13, delay: .3, ease: 'none', scrollTrigger: { trigger: t, start: 'top 90%' } }))
   all('[data-rise]').forEach(r => gsap.from(r.children, { y: 70, rotation: i => i % 2 ? 2.5 : -2.5, duration: .8, stagger: .08, ease: 'back.out(1.4)', clearProps: 'transform', scrollTrigger: { trigger: r, start: 'top 92%' } }))
   all('[data-drift]').forEach(f => gsap.fromTo(f.children, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }))

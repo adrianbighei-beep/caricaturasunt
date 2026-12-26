@@ -5,7 +5,6 @@ import Order from './islands/Order'
 import PhotoStack from './islands/PhotoStack'
 
 const Pic = ({ f, w, h, alt, eager }: { f: string; w: number; h: number; alt: string; eager?: boolean }) => <img src={`/oferte/${f}.webp`} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} />
-export const Scribble = () => <svg className="scribble" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M4 14C60 5 130 4 294 7C200 9 120 12 62 18C130 14 190 13 246 16" /></svg>
 // Orele, numărate ca pe hârtie: patru linii și una peste ele.
 const Tally = ({ n }: { n: number }) => <svg viewBox={`0 0 ${n === 5 ? 78 : n * 16} 48`} height="48" aria-hidden="true">{Array.from({ length: Math.min(n, 4) }, (_, i) => <path key={i} data-draw d={`M${9 + i * 16} ${5 + (i % 2) * 2}q${i % 2 ? 3 : -3} 20 ${i % 2 ? -1 : 1} 37`} />)}{n === 5 && <path data-draw d="M2 36Q36 24 74 9" />}</svg>
 
@@ -26,7 +25,7 @@ export function Packs({ title = 'Pachete pentru nunți și botezuri' }: { title?
 }
 export function WeddingTop({ h, island }: { h: string; island: (name: string, c: ReactNode) => ReactNode }) {
   return <>
-    <section className="stage dark"><div><h1>{h}<Scribble /></h1><p>Un portret pentru fiecare invitat, desenat live, pe loc. Nunți în toată țara și în străinătate, după 20 de ani de evenimente.</p>
+    <section className="stage dark"><div><h1>{h}</h1><p>Un portret pentru fiecare invitat, desenat live, pe loc. Nunți în toată țara și în străinătate, după 20 de ani de evenimente.</p>
       <a className="cta" href="#contact" data-fill={'Vreau să rezerv data pentru nuntă.\nData: \nOrașul: \nNumărul de invitați: '}>Rezervă data pentru 2027</a><p><a href="#pachete">Vezi pachetele, de la 590 €</a></p></div>
       {island('photos', <PhotoStack />)}</section>
     <Packs />
@@ -42,7 +41,7 @@ const STEPS = [
 const SPECS = [['Carton de 300 g, A3', 'standard; altă mărime, la cerere'], ['Ramă simplă', '50 lei'], ['Ramă cu paspartu', '110 lei'], ['Print pe canvas', 'prin colaboratori'], ['Termen și transport', 'stabilite după alegerea modelului']]
 export function CustomTop({ h, island }: { h: string; island: (name: string, c: ReactNode) => ReactNode }) {
   return <>
-    <section className="stage lime"><div><h1>{h}<Scribble /></h1><p>Un cadou personal, desenat după o singură fotografie. Alb-negru sau color, pentru aniversări, nunți și firme.</p>
+    <section className="stage lime"><div><h1>{h}</h1><p>Un cadou personal, desenat după o singură fotografie. Alb-negru sau color, pentru aniversări, nunți și firme.</p>
       <a className="cta" href="#modele">Alege modelul, de la 35 €</a></div>
       <div className="papers trio" data-hero><a href="#modele"><Pic eager f="cadou-bar" w={750} h={1000} alt="Bărbat zâmbitor într-un bar, cu caricatura lui înrămată" /></a><a href="#modele"><Pic eager f="bicicleta" w={471} h={769} alt="Miri caricaturizați pe o bicicletă veche, în fața unui castel" /></a><a href="#modele"><Pic eager f="miri" w={629} h={899} alt="Miri zâmbitori cu caricatura lor color, înrămată" /></a></div></section>
     <section id="modele"><h2>Șase variante, de la 35 €</h2><p>Fiecare caricatură se desenează după o singură fotografie. Prețurile sunt pe personaj: pentru un cuplu se socotesc două personaje. Pentru variantele color vă recomand varianta digitală, lucrată pe tableta grafică.</p>{island('order', <Order />)}</section>
@@ -61,7 +60,7 @@ const BOOTH_FACTS = [
 ]
 export function BoothPage({ island }: { island: (name: string, c: ReactNode) => ReactNode }) {
   return <>
-    <section className="stage lime"><div><h1>Cabina foto<Scribble /></h1><p>Vreți să fiți siguri că toată lumea a apărut în fotografii? Invitații își pun peruca, ating ecranul și pleacă acasă cu poza în mână.</p>
+    <section className="stage lime"><div><h1>Cabina foto</h1><p>Vreți să fiți siguri că toată lumea a apărut în fotografii? Invitații își pun peruca, ating ecranul și pleacă acasă cu poza în mână.</p>
       <a className="cta" href="#ore">Alege orele, de la {BOOTH.hours[0] * BOOTH.rate} €</a></div>
       <div className="papers trio snaps" data-hero><a href="#ore"><Pic eager f="foto-adrian" w={800} h={531} alt="Invitați cu joben, urechi de iepure și evantai roz în cabina foto" /></a><a href="#ore"><Pic eager f="foto-cabina" w={600} h={686} alt="Cabina foto cu ecran tactil, între două umbrele de studio" /></a><a href="#ore"><Pic eager f="foto-peruci" w={900} h={598} alt="Patru prietene cu peruci colorate și ochelari uriași" /></a></div></section>
     <section id="ore"><h2>{BOOTH.rate} € pe oră, de la 3 la 6 ore</h2><p>Fiecare oră înseamnă alte strâmbături. Alegeți cât ține distracția, iar prețul se calculează singur.</p>{island('booth', <Booth />)}</section>

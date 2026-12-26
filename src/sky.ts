@@ -1,5 +1,5 @@
-// Cerul din spatele textului: caricaturi care vin din depărtare, ca stelele.
-const FACES = ['006', '008', '012', '016', '021', '025', '028', '030', '032', '034', '039', '043', '062', '064', '065', '067', '091', '099', '100']
+// Cerul din spatele textului: caricaturi din rubrica „Vedete” care vin din depărtare, ca stelele.
+const FACES = ['v040', 'v043', 'v044', 'v053', 'v054', 'v057', 'v058', 'v062', 'v064', 'v066', 'v067', 'v12', 'v17', 'v21', 'v25', 'v30', 'v59', 'v66', 'v73']
 type Star = { img?: HTMLImageElement; a: number; r: number; z: number; v: number; spin: number; tilt: number }
 export function sky(root: ParentNode) {
   const box = root.querySelector<HTMLElement>('.sky'), cv = box?.querySelector('canvas'), g = cv?.getContext('2d'), stop = box?.querySelector('button')
