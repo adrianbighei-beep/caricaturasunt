@@ -1,7 +1,8 @@
 import { useRef, useState, type CSSProperties } from 'react'
 import { FRAMES, MODELS } from '../offers'
 import { SITE } from '../config'
-import { face } from '../faces'
+import { Bill } from './Bill'
+const EMOJI = [...'😎🥳🤠👵🤓🧔👸👷🤴👴💃🕵🧙🦸👶🧑🎅👮🤡👽']
 const WORD = [...'tare']
 /** Configurator: model, personaje, cât de tare, ramă. Rezultatul devine mesaj de WhatsApp sau text în formular. */
 export default function Order() {
@@ -27,7 +28,7 @@ export default function Order() {
         {MODELS.map(x => <label key={x.id}>
           <input type="radio" name="model" value={x.id} checked={x.id === id} onChange={() => setId(x.id)} />
           <img src={`/oferte/${x.img}.webp`} alt={x.alt} width={x.w} height={x.h} loading="lazy" />
-          <span className="tag"><b>{x.name}</b><strong>{x.price} €</strong><small>pe personaj</small><span>{x.text}</span></span>
+          <span className="tag"><b>{x.name}</b><Bill v={x.price} /><small>pe personaj</small><span>{x.text}</span></span>
         </label>)}
       </fieldset>
       <div className="panel">
@@ -41,11 +42,11 @@ export default function Order() {
         <div className="picks">
           <div role="group" aria-labelledby="o-who"><p id="o-who">Câte personaje?</p>
             <div className="step"><button type="button" aria-label="Un personaj mai puțin" disabled={people < 2} onClick={less}>−</button><b aria-live="polite">{people}</b><button type="button" aria-label="Un personaj în plus" disabled={people > 19} onClick={() => setPeople(people + 1)}>+</button></div>
-            <div className="crowd" ref={crowd} aria-hidden="true">{Array.from({ length: people }, (_, i) => <i key={i} dangerouslySetInnerHTML={{ __html: face(i) }} />)}</div></div>
+            <div className="crowd" ref={crowd} aria-hidden="true">{Array.from({ length: people }, (_, i) => <i key={i}>{EMOJI[i]}</i>)}</div></div>
           <fieldset><legend>Ramă</legend>{FRAMES.map(x => <label key={x.id}><input type="radio" name="rama" checked={x.id === frame} onChange={() => setFrame(x.id)} />{x.name}{x.lei > 0 && `, ${x.lei} lei`}</label>)}</fieldset>
         </div>
         <div className="sum">
-          <p>{m.name}, {who}</p><p className="total" aria-live="polite">{m.price * people} €{f.lei > 0 && <small> + ramă {f.lei} lei</small>}</p><p>Termenul și transportul se stabilesc după alegerea modelului.</p>
+          <p>{m.name}, {who}</p><p className="total" aria-live="polite"><Bill big key={m.price * people} v={(m.price * people).toLocaleString('ro-RO')} />{f.lei > 0 && <small> + ramă {f.lei} lei</small>}</p><p>Termenul și transportul se stabilesc după alegerea modelului.</p>
           <a className="cta" href={`${SITE.whatsapp}?text=${encodeURIComponent(text + '\nTrimit fotografia aici.')}`} target="_blank" rel="noopener" data-send>Comandă pe WhatsApp</a>
           <a href="#contact" data-fill={text}>Trimite prin formular</a>
         </div>

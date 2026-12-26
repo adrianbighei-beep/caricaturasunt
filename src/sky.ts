@@ -1,5 +1,5 @@
-// Cerul din spatele textului: caricaturi din rubrica „Vedete” care vin din depărtare, ca stelele.
-const FACES = ['v040', 'v043', 'v044', 'v053', 'v054', 'v057', 'v058', 'v062', 'v064', 'v066', 'v067', 'v12', 'v17', 'v21', 'v25', 'v30', 'v59', 'v66', 'v73']
+// Cerul din spatele textului: desene întregi din rubrica „Vedete” care vin din depărtare, ca stelele.
+const FACES = ['v04', 'v05', 'v06', 'v09', 'v10', 'v12', 'v17', 'v19', 'v20', 'v21', 'v22', 'v23', 'v25', 'v29', 'v30', 'v31', 'v32', 'v59', 'v65', 'v66', 'v73']
 type Star = { img?: HTMLImageElement; a: number; r: number; z: number; v: number; spin: number; tilt: number }
 export function sky(root: ParentNode) {
   const box = root.querySelector<HTMLElement>('.sky'), cv = box?.querySelector('canvas'), g = cv?.getContext('2d'), stop = box?.querySelector('button')
@@ -10,7 +10,7 @@ export function sky(root: ParentNode) {
   const pics: HTMLImageElement[] = [], queue: HTMLImageElement[] = []
   // Fiecare caricatură apare pe rând, ca să nu se repete aceeași față alăturat.
   const next = () => { if (!queue.length) queue.push(...[...pics].sort(() => Math.random() - .5)); return queue.shift() }
-  const small = innerWidth < 820, count = small ? 9 : 17, X = small ? .5 : .4, Y = small ? .34 : .5
+  const small = innerWidth < 820, count = small ? 8 : 14, X = small ? .5 : .4, Y = small ? .34 : .5
   let turn = Math.random() * 6
   const born = (s: Star, z: number) => { turn += 2.4; s.a = turn + rnd(-.3, .3); s.r = rnd(.5, 1); s.z = z; s.v = rnd(.05, .065); s.spin = rnd(-.12, .12); s.tilt = rnd(-.25, .25); if (s.img || pics.length) s.img = next(); return s }
   const dots = Array.from({ length: small ? 60 : 130 }, () => ({ a: rnd(0, 6.283), r: rnd(.1, 1), z: Math.random(), v: rnd(.05, .12), c: Math.random() < .2 ? '#ffc52e' : Math.random() < .2 ? '#8ccc14' : '#fff' }))
@@ -27,14 +27,16 @@ export function sky(root: ParentNode) {
       g!.globalAlpha = Math.min(1, s.z * 3) * (.55 + .45 * Math.sin(s.z * 60 + s.a * 9)); g!.fillStyle = s.c
       g!.beginPath(); g!.arc(x, y, .5 + s.z * 1.9, 0, 6.283); g!.fill()
     }
-    const big = small ? 150 : Math.min(270, W * .185)
+    const big = small ? 165 : Math.min(300, W * .2)
     for (const s of faces.sort((a, b) => a.z - b.z)) {
       s.z += s.v * dt; s.tilt += s.spin * dt
       if (s.z > 1) born(s, 0)
       if (!s.img) continue
       const [x, y] = place(s.a, s.r, s.z), h = big * (.2 + s.z * .85), k = h / Math.max(s.img.naturalWidth, s.img.naturalHeight)
-      g!.globalAlpha = Math.min(1, s.z * 5, (1 - s.z) * 7)
-      g!.save(); g!.translate(x, y); g!.rotate(s.tilt); g!.drawImage(s.img, -s.img.naturalWidth * k / 2, -s.img.naturalHeight * k / 2, s.img.naturalWidth * k, s.img.naturalHeight * k); g!.restore()
+      // În dreptul textului desenele sunt mai stinse, ca scrisul să se citească.
+      const dim = small ? (y > H * .62 ? 1 : .65) : Math.min(1, Math.max(.5, .5 + (x / W - .5) * 5))
+      g!.globalAlpha = Math.min(1, s.z * 5, (1 - s.z) * 7) * dim
+      g!.save(); g!.translate(x, y); g!.rotate(s.tilt); g!.beginPath(); g!.roundRect(-s.img.naturalWidth * k / 2, -s.img.naturalHeight * k / 2, s.img.naturalWidth * k, s.img.naturalHeight * k, h * .05); g!.clip(); g!.drawImage(s.img, -s.img.naturalWidth * k / 2, -s.img.naturalHeight * k / 2, s.img.naturalWidth * k, s.img.naturalHeight * k); g!.restore()
     }
     g!.globalAlpha = 1
   }

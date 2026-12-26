@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
 import { BOOTH, CUSTOM, MODELS, PACKS, WEDDING } from './offers'
+import { Bill } from './islands/Bill'
 import Booth from './islands/Booth'
 import Order from './islands/Order'
 import PhotoStack from './islands/PhotoStack'
 
 const Pic = ({ f, w, h, alt, eager }: { f: string; w: number; h: number; alt: string; eager?: boolean }) => <img src={`/oferte/${f}.webp`} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} />
-// Orele, numărate ca pe hârtie: patru linii și una peste ele.
-const Tally = ({ n }: { n: number }) => <svg viewBox={`0 0 ${n === 5 ? 78 : n * 16} 48`} height="48" aria-hidden="true">{Array.from({ length: Math.min(n, 4) }, (_, i) => <path key={i} data-draw d={`M${9 + i * 16} ${5 + (i % 2) * 2}q${i % 2 ? 3 : -3} 20 ${i % 2 ? -1 : 1} 37`} />)}{n === 5 && <path data-draw d="M2 36Q36 24 74 9" />}</svg>
+// Orele, pe cadranul unui ceas: porțiunea verde arată cât durează desenul.
+const Clock = ({ n }: { n: number }) => <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#fff" /><circle className="slice" cx="32" cy="32" r="12.5" pathLength="12" strokeDasharray={`${n} 12`} transform="rotate(-90 32 32)" />
+  <circle cx="32" cy="32" r="29" /><path d="M32 6v4M58 32h-4M32 58v-4M6 32h4M32 32V13" /><g transform={`rotate(${n * 30} 32 32)`}><path className="hand" d="M32 32V18" /></g><circle cx="32" cy="32" r="3" fill="#101010" /></svg>
 
 export function Packs({ title = 'Pachete pentru nunți și botezuri' }: { title?: string }) {
   return (
@@ -14,8 +16,8 @@ export function Packs({ title = 'Pachete pentru nunți și botezuri' }: { title?
       <h2>{title}</h2><p>Caricaturi desenate live, alb-negru, pe coli personalizate cu numele voastre, pe carton A3 de 300 g. Fiecare invitat pleacă acasă cu propriul portret.</p>
       <ul data-rise>{PACKS.map(p => <li key={p.name} className={p.best ? 'best' : undefined}>
         <h3>{p.name}{p.best && <small>Recomandat pentru nunți</small>}</h3>
-        <p className="price">{p.price} €</p>
-        <div className="tally">{p.tally.map((n, i) => <Tally key={i} n={n} />)}</div><p><b>{p.time}</b></p>
+        <p className="price"><Bill big v={p.price} /></p>
+        <div className="clock">{p.clocks.map((n, i) => <Clock key={i} n={n} />)}<b>{p.time}</b></div>
         <ul>{p.points.map(t => <li key={t}>{t}</li>)}</ul><p className="fit">{p.fit}</p>
         <a className="cta" href="#contact" data-fill={`Mă interesează pachetul ${p.name} (${p.time}, ${p.price} €).\nData evenimentului: \nOrașul: \nNumărul de invitați: `}>Alege {p.name}</a>
       </li>)}</ul>
@@ -71,8 +73,8 @@ export function BoothPage({ island }: { island: (name: string, c: ReactNode) => 
 /** Ofertele, pe prima pagină. */
 export const Showcase = () => (
   <section className="showcase" aria-label="Oferte 2027">
-    <a className="wed" href={WEDDING}><figure data-drift><Pic f="mireasa" w={700} h={843} alt="Mireasă care râde în hohote lângă mire, cu planșeta de desen în mâini" /></figure><div><h2>Caricaturi live la nuntă</h2><p>Fiecare invitat pleacă acasă cu portretul lui. Pachete de 3, 5 sau 7 ore.</p><b className="go">Pachete de la 590 €</b></div></a>
-    <a className="cus" href={CUSTOM}><div className="fan" data-fan>{MODELS.map(m => <Pic key={m.id} f={m.img} w={m.w} h={m.h} alt="" />)}</div><div><h2>Caricaturi după fotografie</h2><p>O singură poză e de ajuns. Șase variante, alb-negru sau color.</p><b className="go">De la 35 € pe personaj</b></div></a>
-    <a className="boo" href={BOOTH.url}><div className="snap" data-fan><Pic f="foto-pene" w={600} h={400} alt="" /><Pic f="foto-peruci" w={900} h={598} alt="" /><Pic f="foto-adrian" w={800} h={531} alt="" /></div><div><h2>Cabina foto</h2><p>Peruci, ochelari uriași și poze printate pe loc, de la 3 la 6 ore.</p><b className="go">{BOOTH.rate} € pe oră</b></div></a>
+    <a className="wed" href={WEDDING}><figure data-drift><Pic f="mireasa" w={700} h={843} alt="Mireasă care râde în hohote lângă mire, cu planșeta de desen în mâini" /></figure><div><h2>Caricaturi live la nuntă</h2><p>Fiecare invitat pleacă acasă cu portretul lui. Pachete de 3, 5 sau 7 ore.</p><b className="go">Pachete de la <Bill v="590" /></b></div></a>
+    <a className="cus" href={CUSTOM}><div className="fan" data-fan>{MODELS.map(m => <Pic key={m.id} f={m.img} w={m.w} h={m.h} alt="" />)}</div><div><h2>Caricaturi după fotografie</h2><p>O singură poză e de ajuns. Șase variante, alb-negru sau color.</p><b className="go">De la <Bill v="35" /> pe personaj</b></div></a>
+    <a className="boo" href={BOOTH.url}><div className="snap" data-fan><Pic f="foto-pene" w={600} h={400} alt="" /><Pic f="foto-peruci" w={900} h={598} alt="" /><Pic f="foto-adrian" w={800} h={531} alt="" /></div><div><h2>Cabina foto</h2><p>Peruci, ochelari uriași și poze printate pe loc, de la 3 la 6 ore.</p><b className="go"><Bill v={BOOTH.rate} /> pe oră</b></div></a>
   </section>
 )

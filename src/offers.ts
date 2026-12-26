@@ -12,10 +12,10 @@ export const FRAMES = [
   { id: 'fara', name: 'Fără ramă', lei: 0 }, { id: 'simpla', name: 'Ramă simplă', lei: 50 }, { id: 'paspartu', name: 'Ramă cu paspartu', lei: 110 },
 ]
 export const PACKS = [
-  { name: 'Silver', price: '590', time: '3 ore de desen live', tally: [3], points: ['Caricaturi alb-negru, live', 'Coli personalizate cu nume sau logo', 'Carton A3 de 300 g'], fit: 'Potrivit pentru botezuri, aniversări, evenimente scurte' },
-  { name: 'Gold', price: '890', time: '5 ore de desen live', tally: [5], points: ['Tot ce include Silver', 'Cadou: caricatura color a mirilor sau a bebelușului (valoare 180 €)'], fit: 'Potrivit pentru nunți de 100–150 de invitați', best: true },
-  { name: 'Bolerro', price: '1.190', time: '7 ore de desen live', tally: [5, 2], points: ['Tot ce include Gold', 'Colajul digital al serii, trimis a doua zi'], fit: 'Potrivit pentru nunți mari și petreceri lungi' },
-  { name: 'Duo', price: '1.490', time: '5 ore, 2 caricaturiști', tally: [5, 5], points: ['Două planșete, de două ori mai mulți invitați desenați', 'Coli personalizate cu nume sau logo'], fit: 'Potrivit pentru peste 200 de invitați' },
+  { name: 'Silver', price: '590', time: '3 ore de desen live', clocks: [3], points: ['Caricaturi alb-negru, live', 'Coli personalizate cu nume sau logo', 'Carton A3 de 300 g'], fit: 'Potrivit pentru botezuri, aniversări, evenimente scurte' },
+  { name: 'Gold', price: '890', time: '5 ore de desen live', clocks: [5], points: ['Tot ce include Silver', 'Cadou: caricatura color a mirilor sau a bebelușului (valoare 180 €)'], fit: 'Potrivit pentru nunți de 100–150 de invitați', best: true },
+  { name: 'Bolerro', price: '1.190', time: '7 ore de desen live', clocks: [7], points: ['Tot ce include Gold', 'Colajul digital al serii, trimis a doua zi'], fit: 'Potrivit pentru nunți mari și petreceri lungi' },
+  { name: 'Duo', price: '1.490', time: '5 ore, 2 caricaturiști', clocks: [5, 5], points: ['Două planșete, de două ori mai mulți invitați desenați', 'Coli personalizate cu nume sau logo'], fit: 'Potrivit pentru peste 200 de invitați' },
 ]
 export const PHOTOS = [
   ['mireasa', 700, 843, 'Mireasă care râde în hohote lângă mire, cu planșeta de desen în mâini'],
