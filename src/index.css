@@ -181,3 +181,14 @@ main > .hero { position: relative; color: #fff; padding: clamp(44px, 5vw, 84px) 
 .sky::after { background: linear-gradient(90deg, #1010106b 44%, #10101000 62%) } .hero h1, .hero p:not(.stars) { text-shadow: 0 0 4px #101010, 0 0 10px #101010, 0 0 22px #101010 }
 @media (min-width: 821px) { main > .hero { grid-template-columns: 1.12fr 1fr } .hero .papers { width: 92%; margin-left: auto } }
 @media (max-width: 820px) { .sky::after { background: linear-gradient(#1010106b 60%, #10101000) } }
+
+/* Poze mari ca niște carduri: colțuri rotunjite, aer în jur, treceri fine */
+:root { --card: clamp(20px, 2.2vw, 30px); --edge: max(14px, calc(var(--gut) - 44px)) }
+main > .showcase { padding: clamp(14px, 1.6vw, 24px) var(--edge); gap: clamp(12px, 1.4vw, 20px); background: #fff }
+.showcase > a { border-radius: var(--card); isolation: isolate; transform: translateZ(0); min-height: min(720px, 88vh) } .showcase > .cus { background: var(--grey) } .showcase > .boo { background: var(--ink) } .showcase > a > div:last-child { padding-inline: clamp(22px, 3.4vw, 48px); padding-bottom: clamp(28px, 3vw, 44px) }
+.wed > div { background: linear-gradient(#10101000, #1010102e 18%, #10101085 42%, #101010d1 68%, #101010ed) ; padding-top: 170px !important } .wed img { object-position: 50% 22% }
+.showcase figure img, .duo img { transition: scale .9s cubic-bezier(.2, .7, .2, 1) } .showcase a:hover figure img, .duo figure:hover img { scale: 1.04 }
+.duo { gap: clamp(12px, 1.4vw, 20px); padding: 0 var(--edge) clamp(36px, 5vw, 72px); background: #fff } .duo figure { border-radius: var(--card); transform: translateZ(0) }
+.papers a, .papers img { border-radius: 10px } .snaps a, .snaps img, .snap img { border-radius: 12px } .me img, .specs img, .pile > img { border-radius: var(--card) } .offers img, .grid img, .shots img, .letter img { border-radius: 18px } .props img:last-child { border-radius: 14px } .film i { border-radius: 4px } .lift figure > img:not(.self) { border-radius: 10px }
+@media (max-width: 820px) { main > .showcase, .duo { padding-inline: 8px } main > .showcase { padding-block: 8px; gap: 8px } .duo { gap: 8px } .showcase > a { min-height: 560px } .showcase > .boo { min-height: 0 } .snap { background: none; padding-bottom: 20px } }
+@media (max-width: 560px) { .duo { grid-template-columns: minmax(0, 1fr) } .showcase > a { min-height: 520px } }
