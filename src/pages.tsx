@@ -83,12 +83,17 @@ const Ask = ({ title = 'Cere o ofertă' }: { title?: string }) => (
 )
 const Head = ({ title, children }: { title: string; children?: ReactNode }) => <section className="head"><h1>{title}</h1>{children}</section>
 
-// Prima pagină arată caricaturi din rubrica „Vedete”.
-const HERO = ['2025/11/Bosquito', '2019/02/contras-ionutsite', '2020/11/dragos-patraru']
+// Vedetele din panoul negru: [fișier, lucrarea, numele, unde a fost desenată, descrierea pozei].
+const VIPS = [
+  ['delia', 'caricatura-delia', 'Delia', 'Serenity Resort, Codlea, 2023', 'Delia și Adrian Bighei, cu caricatura ei color înrămată'],
+  ['brenciu', 'caricatura-horia-brenciu', 'Horia Brenciu', 'Serenity Resort, Codlea, 2023', 'Horia Brenciu și Adrian Bighei, cu caricatura color înrămată'],
+  ['moisescu', 'caricatura-andi-moisescu', 'Andi Moisescu', 'Skiathos, Grecia, 2026', 'Andi Moisescu râde lângă un prieten, cu caricatura lor desenată live'],
+  ['parazitii', 'caricatura-trupa-parazitii', 'Paraziții', 'Snow Fest, Les 2 Alpes, Franța, 2019', 'Adrian Bighei pe pârtie, cu un membru al trupei Paraziții și caricatura de grup'],
+  ['micutzu', 'micutzu', 'Micutzu', 'Actor și comediant, 2026', 'Micutzu și Adrian Bighei, cu caricatura color înrămată'],
+  ['andra', 'caricatura-andra', 'Andra', 'La un botez, iunie 2025', 'Andra zâmbește și ține caricatura ei desenată live'],
+]
 const STARS = ['2025/11/Bosquito', '2020/11/dragos-patraru', '2019/02/contras-ionutsite', '2019/02/fuego-si-hrusca', '2025/06/mircea-solcan', '2019/02/tandarica', '2026/03/ctp-popescu', '2025/11/Ada-Milea', '2021/01/busu-copy', '2025/01/valeriu-nicolae', '2019/02/pilot-100', '2020/11/alex-dima', '2014/12/4-', '2025/11/costel', '2018/12/dinica', '2021/03/Caricatura-Mistretul-Cronica-Carcotasilor', '2014/11/caricaturi_Daniel_Buzdugan_Mihai_Morar-1', '2024/03/vasilescu']
 function Home({ d }: { d: Data }) {
-  const find = (part: string) => { for (const w of d.works) for (const i of w.images) if (i.p.endsWith(part)) return { w, i }; return null }
-  const hero = HERO.map(find).filter(x => !!x)
   const cat = (s: string) => d.cats.find(c => c.slug === s)!
   const used = new Set<string>()
   const first = (c: Cat) => {
@@ -105,7 +110,8 @@ function Home({ d }: { d: Data }) {
           <a className="cta" href="#contact">Cere o ofertă</a>
           <Rating />
         </div>
-        <div className="papers" data-hero>{hero.map(({ w, i }) => <a key={i.p} href={workUrl(w)}><img src={large(i)} alt={i.alt} width={i.w} height={i.h} fetchPriority="high" /></a>)}</div>
+        <ul className="vips" data-hero>{VIPS.map(([f, slug, name, where, alt], n) => { const w = d.works.find(w => w.slug === slug); return w && (
+          <li key={f}><a href={workUrl(w)}><img src={`/stele/vip-${f}.webp`} alt={alt} width="500" height="600" fetchPriority={n < 3 ? 'high' : undefined} /><span>{name}</span> <small>{where}</small></a></li>) })}</ul>
       </section>
       <Showcase />
       <section className="strip"><div className="row"><h2>Vedete desenate</h2><a href={catUrl('caricaturi-vedete')}>Toate vedetele</a></div><Island name="strip" props={{ items: strip.map(w => ({ src: small(w.images[0]), alt: w.title, href: workUrl(w) })) }}><Strip items={strip.map(w => ({ src: small(w.images[0]), alt: w.title, href: workUrl(w) }))} /></Island></section>
