@@ -42,14 +42,14 @@ function photo(a: HTMLAnchorElement, img: HTMLImageElement, title: string) {
 // La alegerea din meniu apare autoportretul lui Adrian: o dată color, o dată în tuș.
 const SELF = ['/stele/adrian-color.webp', '/stele/adrian-tus.svg']
 function person(a: HTMLAnchorElement, title: string) {
-  const r = a.getBoundingClientRect(), k = n++ % 2, s = Math.min(400, innerWidth * .78, innerHeight * .54)
+  const r = a.getBoundingClientRect(), k = n++ % 2, s = Math.min(460, innerWidth * .84, innerHeight * .58)
   const { tl, fig } = stage(a, title, `<div class="round${k ? ' ink' : ''}"><img class="self" src="${SELF[k]}" alt=""></div>`), pic = fig.querySelector('img')!
   gsap.set(fig, { width: s, height: s, left: (innerWidth - s) / 2, top: innerHeight * .43 - s / 2 })
   tl.from(fig, { x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight * .43, scale: .1, rotation: -200, duration: .5, ease: 'back.out(1.6)' }, 0)
-    .to(pic, { scaleY: .78, scaleX: 1.18, transformOrigin: '50% 100%', duration: .12 }, .5)
-    .to(pic, { scaleY: 1.12, scaleX: .92, duration: .14 }, .62)
+    .to(pic, { scaleY: .82, scaleX: 1.1, transformOrigin: '50% 60%', duration: .12 }, .5)
+    .to(pic, { scaleY: 1.06, scaleX: .92, duration: .14 }, .62)
     .to(pic, { scaleY: 1, scaleX: 1, duration: .45, ease: 'elastic.out(1.2, .4)' }, .76)
-    .to(pic, { rotation: 7, duration: .11, yoyo: true, repeat: 3, ease: 'sine.inOut' }, .8)
+    .to(pic, { rotation: 5, duration: .11, yoyo: true, repeat: 3, ease: 'sine.inOut' }, .8)
     .from('.lift p', { y: 40, scale: .6, opacity: 0, duration: .35, ease: 'back.out(2)' }, .4)
 }
 addEventListener('click', e => {
