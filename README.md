@@ -32,6 +32,11 @@ npx vite preview
 | Confidențialitate, termeni | `src/legal.tsx` |
 | Culori și aspect | `src/index.css` (`--lime`, `--ink`) |
 | Animații | `src/motion.ts`, `src/lift.ts`, `src/plane.ts`, `src/zoom.ts` |
+| Vedetele de pe prima pagină (nume, loc, an) | `VIPS` în `src/pages.tsx`, pozele în `public/stele/vip-*.webp` |
+| Banda „Vedete desenate” | `STARS` în `src/pages.tsx` |
+| Caricaturile care plutesc în panoul negru | `src/sky.ts`, desenele în `public/stele/v*.webp` |
+| Autoportretul din meniu | `public/stele/adrian-color.webp`, `public/stele/adrian-tus.svg` |
+| Bancnotele cu prețuri | `src/islands/Bill.tsx` |
 | Fotografii | `public/img`, `public/oferte` |
 
 ## Înainte de lansare
