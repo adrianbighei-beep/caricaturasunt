@@ -10,6 +10,8 @@ export const useChoice = () => useSyncExternalStore(f => { subs.add(f); return (
 export const loud = (n: number) => `${n} din 10, ${n < 4 ? 'puțin' : n < 7 ? 'mediu' : n < 9 ? 'tare' : 'foarte tare'}`
 export function summary(c: Choice) {
   const m = MODELS.find(x => x.id === c.id)!, f = FRAMES.find(x => x.id === c.frame)!, who = c.people === 1 ? '1 personaj' : `${c.people} personaje`
-  const total = `${(m.price * c.people).toLocaleString('ro-RO')} €${f.lei ? ` + ramă ${f.lei} lei` : ''}`
-  return { m, f, who, total, text: `Model: ${m.name}, ${who}\nCât de tare să fie caricatura: ${loud(c.level)}\n${f.name}\nPreț: ${total}` }
+  // Rama se plătește pentru fiecare personaj, ca și caricatura.
+  const lei = (f.lei * c.people).toLocaleString('ro-RO'), calc = c.people > 1 ? ` (${c.people} × ${f.lei} lei)` : ''
+  const total = `${(m.price * c.people).toLocaleString('ro-RO')} €${f.lei ? ` + ramă ${lei} lei` : ''}`
+  return { m, f, who, total, lei, calc, text: `Model: ${m.name}\nPersonaje: ${c.people}\nCât de tare să fie caricatura: ${loud(c.level)}\n${f.name}${f.lei ? `: ${lei} lei${calc}` : ''}\nPreț: ${total}` }
 }

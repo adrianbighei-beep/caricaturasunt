@@ -7,7 +7,7 @@ const EMOJI = [...'😎🥳🤠👵🤓🧔👸👷🤴👴💃🕵🧙🦸👶�
 const WORD = [...'tare']
 /** Configurator: model, personaje, cât de tare, ramă. Rezultatul devine mesaj de WhatsApp sau text în formular. */
 export default function Order() {
-  const c = useChoice(), { id, people, level, frame } = c, { m, f, who, text: details } = summary(c)
+  const c = useChoice(), { id, people, level, frame } = c, { m, f, who, lei, calc, text: details } = summary(c)
   const crowd = useRef<HTMLDivElement>(null)
   // Omulețul scos fuge din rând.
   const less = () => {
@@ -41,10 +41,10 @@ export default function Order() {
           <div role="group" aria-labelledby="o-who"><p id="o-who">Câte personaje?</p>
             <div className="step"><button type="button" aria-label="Un personaj mai puțin" disabled={people < 2} onClick={less}>−</button><b aria-live="polite">{people}</b><button type="button" aria-label="Un personaj în plus" disabled={people > 19} onClick={() => choose({ people: people + 1 })}>+</button></div>
             <div className="crowd" ref={crowd} aria-hidden="true">{Array.from({ length: people }, (_, i) => <i key={i}>{EMOJI[i]}</i>)}</div></div>
-          <fieldset><legend>Ramă</legend>{FRAMES.map(x => <label key={x.id}><input type="radio" name="rama" checked={x.id === frame} onChange={() => choose({ frame: x.id })} />{x.name}{x.lei > 0 && `, ${x.lei} lei`}</label>)}</fieldset>
+          <fieldset><legend>Ramă</legend>{FRAMES.map(x => <label key={x.id}><input type="radio" name="rama" checked={x.id === frame} onChange={() => choose({ frame: x.id })} />{x.name}{x.lei > 0 && `, ${x.lei} lei pe personaj`}</label>)}</fieldset>
         </div>
         <div className="sum">
-          <p>{m.name}, {who}<br />Cât de tare: {loud(level)}</p><p className="total" aria-live="polite"><Bill big key={m.price * people} v={(m.price * people).toLocaleString('ro-RO')} />{f.lei > 0 && <small> + ramă {f.lei} lei</small>}</p><p>Termenul și transportul se stabilesc după alegerea modelului.</p>
+          <p>{m.name}, {who}<br />Cât de tare: {loud(level)}{f.lei > 0 && <><br />{f.name}: {lei} lei{calc}</>}</p><p className="total" aria-live="polite"><Bill big key={m.price * people} v={(m.price * people).toLocaleString('ro-RO')} />{f.lei > 0 && <small> + ramă {lei} lei</small>}</p><p>Termenul și transportul se stabilesc după alegerea modelului.</p>
           <a className="cta" href={`${SITE.whatsapp}?text=${encodeURIComponent(text + '\nTrimit fotografia aici.')}`} target="_blank" rel="noopener" data-send>Comandă pe WhatsApp</a>
           <a href="#contact" data-fill={'Aș vrea o caricatură după fotografie.\nPentru cine este și până când: '}>Trimite prin formular</a>
         </div>

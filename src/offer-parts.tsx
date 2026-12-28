@@ -40,7 +40,7 @@ const STEPS = [
   ['Spuneți cât de tare', 'Pe o scară de la 1 la 10, cât de tare să fie caricaturizată persoana. Adăugați un număr de telefon și adresa de livrare.'],
   ['Confirmați comanda', 'Vă putem înrăma caricatura. Prețurile ramelor le regăsiți mai jos.'],
 ]
-const SPECS = [['Carton de 300 g, A3', 'standard; altă mărime, la cerere'], ['Ramă simplă', '50 lei'], ['Ramă cu paspartu', '110 lei'], ['Print pe canvas', 'prin colaboratori'], ['Termen și transport', 'stabilite după alegerea modelului']]
+const SPECS = [['Carton de 300 g, A3', 'standard; altă mărime, la cerere'], ['Ramă simplă', '50 lei pe personaj'], ['Ramă cu paspartu', '110 lei pe personaj'], ['Print pe canvas', 'prin colaboratori'], ['Termen și transport', 'stabilite după alegerea modelului']]
 export function CustomTop({ h, island }: { h: string; island: (name: string, c: ReactNode) => ReactNode }) {
   return <>
     <section className="stage lime"><div><h1>{h}</h1><p>Un cadou personal, desenat după o singură fotografie. Alb-negru sau color, pentru aniversări, nunți și firme.</p>
