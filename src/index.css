@@ -217,3 +217,4 @@ main > .hero { min-height: max(760px, min(100svh - 74px, 1080px)); padding-block
 @media (min-width: 821px) { main > .hero { grid-template-columns: 1fr 1.12fr; gap: clamp(28px, 3vw, 56px) } }
 @media (max-width: 820px) { main > .hero { padding: 48px calc(var(--gut) + 6px) 76px } .sky { inset: 6px } } @media (max-width: 480px) { .vips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px } .vips li:nth-child(n) { translate: 0 0 } .vips span { font-size: 17px } }
 @media (max-width: 1240px) { .sky button { right: auto; left: 14px } }
+.pick { border: 2px solid var(--lime); border-radius: 16px; padding: 16px 18px 8px } .pick p { margin: 0 0 8px } .pick output { font-weight: 700 } .pick input[type=range] { width: 100% }

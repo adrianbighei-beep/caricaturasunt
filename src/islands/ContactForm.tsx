@@ -4,6 +4,7 @@ import { SITE } from '../config'
 import { Icon } from '../social'
 import { track } from '../consent'
 import { toWhatsApp } from '../send'
+import { choose, loud, summary, useChoice } from '../order-store'
 
 export default function ContactForm() {
   const started = useRef(0)
@@ -11,7 +12,10 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Errors>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
   const [failure, setFailure] = useState('')
-  useEffect(() => { started.current = performance.now() }, [])
+  // Pe pagina cu configuratorul, alegerile (și cât de tare să fie caricatura) pleacă odată cu mesajul.
+  const [order, setOrder] = useState(false), choice = useChoice(), sum = summary(choice)
+  useEffect(() => { started.current = performance.now(); setOrder(!!document.querySelector('.order .louder')) }, [])
+  const full = (message: string) => order && message.trim() ? `${message.trim()}\n\nCaricatura la comandă\n${sum.text}` : message
 
   const showErrors = (e: Errors) => {
     setErrors(e)
@@ -26,7 +30,7 @@ export default function ContactForm() {
     const e = validate({ name: g('name'), email: g('email') || 'a@b.ro', phone: g('phone'), message: g('message'), consent: true })
     setFailure(''); showErrors(e)
     if (Object.keys(e).length) return
-    const url = `${SITE.whatsapp}?text=${encodeURIComponent([`Bună, Adrian! Sunt ${g('name')}.`, g('message'), g('phone') && `Telefon: ${g('phone')}`, g('email') && `Email: ${g('email')}`].filter(Boolean).join('\n'))}`
+    const url = `${SITE.whatsapp}?text=${encodeURIComponent([`Bună, Adrian! Sunt ${g('name')}.`, full(g('message')), g('phone') && `Telefon: ${g('phone')}`, g('email') && `Email: ${g('email')}`].filter(Boolean).join('\n'))}`
     void toWhatsApp(url, ev.currentTarget.querySelector('.cta')!).then(() => setChat(url))
   }
   async function submit() {
@@ -42,7 +46,7 @@ export default function ContactForm() {
     try {
       const r = await fetch('/api/contact/', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...f, website: g('website'), elapsed: performance.now() - started.current }),
+        body: JSON.stringify({ ...f, message: full(f.message), website: g('website'), elapsed: performance.now() - started.current }),
       })
       const body = await r.json().catch(() => ({}))
       if (r.ok && body.ok) { setState('sent'); track('generate_lead'); return }
@@ -60,7 +64,10 @@ export default function ContactForm() {
       <div className="field"><label htmlFor="f-name">Nume</label><input {...aria('name')} autoComplete="name" required maxLength={80} />{err('name')}</div>
       <div className="field"><label htmlFor="f-email">Email (doar pentru răspuns pe email)</label><input {...aria('email')} type="email" autoComplete="email" maxLength={120} />{err('email')}</div>
       <div className="field"><label htmlFor="f-phone">Telefon (opțional)</label><input {...aria('phone')} type="tel" autoComplete="tel" maxLength={20} />{err('phone')}</div>
-      <div className="field"><label htmlFor="f-message">Ce ai în minte?</label><textarea {...aria('message')} rows={5} required maxLength={3000} />{err('message')}</div>
+      <div className="field"><label htmlFor="f-message">Ce ai în minte?</label><textarea {...aria('message')} rows={5} required maxLength={2700} />{err('message')}</div>
+      {order && <div className="field pick"><p><b>Caricatura ta:</b> {sum.m.name}, {sum.who}, {sum.f.name.toLowerCase()}, {sum.total}. <a href="#modele">Schimbă</a></p>
+        <label htmlFor="f-level">Cât de tare să fie caricatura? <output htmlFor="f-level">{loud(choice.level)}</output></label>
+        <input id="f-level" type="range" min="1" max="10" value={choice.level} onChange={e => choose({ level: +e.target.value })} aria-valuetext={loud(choice.level)} /></div>}
       <div className="trap" aria-hidden="true"><label htmlFor="f-website">Lasă gol</label><input id="f-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <button className="cta wa"><Icon name="whatsapp" />Trimite pe WhatsApp</button>
       {chat && <p role="status">Mesajul e gata scris în WhatsApp, mai trebuie doar trimis. <a href={chat} target="_blank" rel="noopener">Nu s-a deschis? Apasă aici.</a></p>}
