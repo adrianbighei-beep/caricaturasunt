@@ -42,8 +42,8 @@ function photo(a: HTMLAnchorElement, img: HTMLImageElement, title: string) {
 // La alegerea din meniu apare autoportretul lui Adrian: o dată color, o dată în tuș.
 const SELF = ['/stele/adrian-color.webp', '/stele/adrian-tus.svg']
 function person(a: HTMLAnchorElement, title: string) {
-  const r = a.getBoundingClientRect(), k = n++ % 2, s = Math.min(400, innerWidth * .8, innerHeight * .56)
-  const { tl, fig } = stage(a, title, `<img class="self${k ? ' ink' : ''}" src="${SELF[k]}" alt="">`), pic = fig.querySelector('img')!
+  const r = a.getBoundingClientRect(), k = n++ % 2, s = Math.min(400, innerWidth * .78, innerHeight * .54)
+  const { tl, fig } = stage(a, title, `<div class="round${k ? ' ink' : ''}"><img class="self" src="${SELF[k]}" alt=""></div>`), pic = fig.querySelector('img')!
   gsap.set(fig, { width: s, height: s, left: (innerWidth - s) / 2, top: innerHeight * .43 - s / 2 })
   tl.from(fig, { x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight * .43, scale: .1, rotation: -200, duration: .5, ease: 'back.out(1.6)' }, 0)
     .to(pic, { scaleY: .78, scaleX: 1.18, transformOrigin: '50% 100%', duration: .12 }, .5)
